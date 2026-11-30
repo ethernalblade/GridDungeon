@@ -4,7 +4,10 @@ Player player;
 bool running = true;
 Console.CursorVisible = false;
 Map.AreaBuilder();
-player = new Player();
+int startRow = 20;
+int startCol = 0;
+
+player = new Player(startRow, startCol);
 while (running)
 {
     Console.SetCursorPosition(0, 0);
@@ -17,19 +20,19 @@ while (running)
     {
         case ConsoleKey.W:
         case ConsoleKey.UpArrow:
-            player.Move("up");
+            player.Move(Direction.Up);
             break;
         case ConsoleKey.S:
         case ConsoleKey.DownArrow:
-            player.Move("down");
+            player.Move(Direction.Down);
             break;
         case ConsoleKey.A:
         case ConsoleKey.LeftArrow:
-            player.Move("left");
+            player.Move(Direction.Left);
             break;
         case ConsoleKey.D:
         case ConsoleKey.RightArrow:
-            player.Move("right");
+            player.Move(Direction.Right);
             break;
         case ConsoleKey.Escape:
             running = false;
@@ -48,10 +51,10 @@ while (running)
     }
     else if(interaction == 't')
     {
-        player.ReduceHp();
+        player.TakeDamage(1);
     }
 
-    if (won || player.HP < 1)
+    if (won || !player.IsAlive)
     {
         string message = won ? "You win!                 " : "You died!                  "; 
         Console.WriteLine(message);
@@ -59,7 +62,7 @@ while (running)
         running = AskPlayAgain();
         Console.CursorVisible = false;
         Map.AreaBuilder();
-        player = new Player();
+        player = new Player(startRow, startCol);
         if (running)
         {
             Console.Clear();    

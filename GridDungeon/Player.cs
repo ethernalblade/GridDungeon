@@ -1,50 +1,64 @@
-﻿    namespace GridDungeon
+﻿namespace GridDungeon
 {
     class Player
     {
         public int Coins { get; private set; } = 0;
         public int HP { get; private set; } = 10;
-        public int Row { get; private set; } = 20;
-        public int Col { get; private set; } = 0;
+        public int Row { get; private set; }
+        public int Col { get; private set; }
+        public bool IsAlive => HP > 0;
+        public Player(int startRow, int startCol)
+        {
+            Row = startRow;
+            Col = startCol;
+        }
 
-        public void Move(string direction)
+
+        public void Move(Direction direction)
         {
             switch (direction)
             {
-                case "up":
+                case Direction.Up:
                     if (Map.MovementValidation(Row, Col, direction))
                     {
                         Row--;
                     }
                     break;
-                case "down":
+                case Direction.Down:
                     if (Map.MovementValidation(Row, Col, direction))
                     {
                         Row++;
                     }
                     break;
-                case "left":
+                case Direction.Left:
                     if (Map.MovementValidation(Row, Col, direction))
                     {
                         Col -= 1;
                     }
                     break;
-                case "right":
+                case Direction.Right:
                     if (Map.MovementValidation(Row, Col, direction))
                     {
                         Col += 1;
                     }
                     break;
             }
-            
+
         }
         public void AddCoin()
         {
             Coins++;
         }
-        public void ReduceHp()
+        public void TakeDamage(int damage)
         {
-            HP--;
+
+            if(damage < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(damage), $"{nameof(damage)} cannot be negative");
+            }
+            HP = Math.Max(HP - damage, 0);
+
+
         }
 
     }

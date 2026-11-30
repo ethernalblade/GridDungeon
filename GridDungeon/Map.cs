@@ -67,30 +67,30 @@
                 Console.WriteLine();
             }
         }
-        public static bool MovementValidation(int row, int col, string direction)
+        public static bool MovementValidation(int row, int col, Direction direction)
         {
             bool result = false;
             switch (direction)
             {
-                case "up":
+                case Direction.Up:
                     if (row > 0 && IsWalkable(row - 1, col))
                     {
                         result = true;
                     }
                     break;
-                case "down":
+                case Direction.Down:
                     if (row < map.Length - 1 && IsWalkable(row + 1, col))
                     {
                         result = true;
                     }
                     break;
-                case "left":
+                case Direction.Left:
                     if (col > 0 && IsWalkable(row, col - 1))
                     {
                         result = true;
                     }
                     break;
-                case "right":
+                case Direction.Right:
                     if (col < map[0].Length - 1 && IsWalkable(row, col + 1))
                     {
                         result = true;
