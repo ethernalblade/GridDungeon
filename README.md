@@ -56,6 +56,7 @@ GridDungeon/
     ├── Program.cs
     ├── Map.cs
     ├── Player.cs
+    ├── Directions.cs
     └── maps/
         └── level1.txt
 ```
@@ -66,6 +67,7 @@ GridDungeon/
 | `Map.cs` | Loads the map from a file, draws it, checks walls and the door, handles coins, hidden traps and the fog of war |
 | `Player.cs` | Player state (position, HP, coins) and movement |
 | `maps/level1.txt` | The level data |
+| `Direction.cs` | The four movement directions (`Up`, `Down`, `Left`, `Right`) used by `Player` and `Map` |
 
 ## Roadmap
 
@@ -86,10 +88,7 @@ Maybe later:
 
 Things I plan to clean up as I learn more C#:
 
-- Directions and tile results are plain strings and characters; an `enum` would be safer.
-- Player fields are public; properties would protect them.
 - `Map` is static, so only one map can be loaded at a time.
-- The player start position (row 20, column 0) is fixed in `Player.cs`, so the map file must have 21 rows.
 - There is no error handling yet: if the map file is missing or broken, the game crashes at startup.
 
 ## About
