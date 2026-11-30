@@ -14,30 +14,30 @@
         }
 
 
-        public void Move(Direction direction)
+        public void Move(Direction direction, Map map)
         {
             switch (direction)
             {
                 case Direction.Up:
-                    if (Map.MovementValidation(Row, Col, direction))
+                    if (map.MovementValidation(Row, Col, direction))
                     {
                         Row--;
                     }
                     break;
                 case Direction.Down:
-                    if (Map.MovementValidation(Row, Col, direction))
+                    if (map.MovementValidation(Row, Col, direction))
                     {
                         Row++;
                     }
                     break;
                 case Direction.Left:
-                    if (Map.MovementValidation(Row, Col, direction))
+                    if (map.MovementValidation(Row, Col, direction))
                     {
                         Col -= 1;
                     }
                     break;
                 case Direction.Right:
-                    if (Map.MovementValidation(Row, Col, direction))
+                    if (map.MovementValidation(Row, Col, direction))
                     {
                         Col += 1;
                     }

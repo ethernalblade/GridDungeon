@@ -2,22 +2,27 @@
 {
     class Map
     {
-        static string[] map = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "maps", "level1.txt"));
-        static char[,] area = new char[map.Length, map[0].Length];
-        static bool[,] visibleArea = new bool[map.Length, map[0].Length];
-        static int coinsCount;
-        static bool doorIsOpen = false;
-        static int visionRadius = 2;
-        public static void AreaBuilder()
+        private string[] map;
+        private char[,] area;
+        private bool[,] visibleArea;
+        private int coinsCount;
+        public int CoinsCount => coinsCount;
+        private bool doorIsOpen;
+        private int visionRadius;
+        public Map(string path)
         {
+            map = File.ReadAllLines(path);
+            area = new char[map.Length, map[0].Length];
+            visibleArea = new bool[map.Length, map[0].Length];
             coinsCount = 0;
             doorIsOpen = false;
+            visionRadius = 2;
             for (int i = 0; i < map.Length; i++)
             {
                 for (int j = 0; j < map[i].Length; j++)
                 {
                     area[i, j] = map[i][j];
-                    if(area[i, j] == 'M')
+                    if (area[i, j] == 'M')
                     {
                         coinsCount++;
                     }
@@ -25,7 +30,8 @@
                 }
             }
         }
-        public static void AreaDrawer(int row, int col)
+ 
+        public void AreaDrawer(int row, int col)
         {
             for (int i = 0; i < area.GetLength(0); i++)
             {
@@ -67,7 +73,7 @@
                 Console.WriteLine();
             }
         }
-        public static bool MovementValidation(int row, int col, Direction direction)
+        public bool MovementValidation(int row, int col, Direction direction)
         {
             bool result = false;
             switch (direction)
@@ -100,7 +106,7 @@
 
             return result;
         }
-        public static char StepOn(int row, int col)
+        public char StepOn(int row, int col)
         {
             char result = ' ';
             if (area[row, col] == 'M')
@@ -122,7 +128,7 @@
             }
             return result;
         }
-        public static void Reveal(int row, int col)
+        public void Reveal(int row, int col)
         {
             for (int i = 0; i < area.GetLength(0); i++)
             {
@@ -136,11 +142,11 @@
                 }
             }
         }
-        static bool IsWalkable(int row, int col)
+        bool IsWalkable(int row, int col)
         {
             return area[row, col] != '#' && (area[row, col] != 'D' || doorIsOpen);
         }
-        public static bool OpenDoor(int coins)
+        public bool OpenDoor(int coins)
         {
             if (coins == coinsCount)
             {

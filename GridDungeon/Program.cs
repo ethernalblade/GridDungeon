@@ -3,7 +3,8 @@
 Player player;
 bool running = true;
 Console.CursorVisible = false;
-Map.AreaBuilder();
+string mapPath = Path.Combine(AppContext.BaseDirectory, "maps", "level1.txt");
+Map first = new Map(mapPath);
 int startRow = 20;
 int startCol = 0;
 
@@ -13,38 +14,38 @@ while (running)
     Console.SetCursorPosition(0, 0);
     Console.WriteLine($"Coins collected: {player.Coins}");
     Console.WriteLine($"Hp left: {player.HP}  ");
-    Map.Reveal(player.Row, player.Col);
-    Map.AreaDrawer(player.Row, player.Col);
+    first.Reveal(player.Row, player.Col);
+    first.AreaDrawer(player.Row, player.Col);
     ConsoleKey key = Console.ReadKey(true).Key;
     switch (key)
     {
         case ConsoleKey.W:
         case ConsoleKey.UpArrow:
-            player.Move(Direction.Up);
+            player.Move(Direction.Up, first);
             break;
         case ConsoleKey.S:
         case ConsoleKey.DownArrow:
-            player.Move(Direction.Down);
+            player.Move(Direction.Down, first);
             break;
         case ConsoleKey.A:
         case ConsoleKey.LeftArrow:
-            player.Move(Direction.Left);
+            player.Move(Direction.Left, first);
             break;
         case ConsoleKey.D:
         case ConsoleKey.RightArrow:
-            player.Move(Direction.Right);
+            player.Move(Direction.Right, first);
             break;
         case ConsoleKey.Escape:
             running = false;
             break;
 
     }
-    char interaction = Map.StepOn(player.Row, player.Col);
+    char interaction = first.StepOn(player.Row, player.Col);
     bool won = interaction == 'd';
     if (interaction == 'm')
     {
         player.AddCoin();
-        if (Map.OpenDoor(player.Coins))
+        if (first.OpenDoor(player.Coins))
         {
             Console.WriteLine("The door is open!");
         }
@@ -61,7 +62,7 @@ while (running)
         Console.CursorVisible = true;
         running = AskPlayAgain();
         Console.CursorVisible = false;
-        Map.AreaBuilder();
+        first = new Map(mapPath);
         player = new Player(startRow, startCol);
         if (running)
         {
