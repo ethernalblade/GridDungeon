@@ -2,37 +2,37 @@
 {
     class Player
     {
-        public int coins = 0;
-        public int hp = 10;
-        public int row = 20;
-        public int col = 0;
-        
+        public int Coins { get; private set; } = 0;
+        public int HP { get; private set; } = 10;
+        public int Row { get; private set; } = 20;
+        public int Col { get; private set; } = 0;
+
         public void Move(string direction)
         {
             switch (direction)
             {
                 case "up":
-                    if (Map.MovementValidation(row, col, direction))
+                    if (Map.MovementValidation(Row, Col, direction))
                     {
-                        row--;
+                        Row--;
                     }
                     break;
                 case "down":
-                    if (Map.MovementValidation(row, col, direction))
+                    if (Map.MovementValidation(Row, Col, direction))
                     {
-                        row++;
+                        Row++;
                     }
                     break;
                 case "left":
-                    if (Map.MovementValidation(row, col, direction))
+                    if (Map.MovementValidation(Row, Col, direction))
                     {
-                        col -= 1;
+                        Col -= 1;
                     }
                     break;
                 case "right":
-                    if (Map.MovementValidation(row, col, direction))
+                    if (Map.MovementValidation(Row, Col, direction))
                     {
-                        col += 1;
+                        Col += 1;
                     }
                     break;
             }
@@ -40,11 +40,11 @@
         }
         public void AddCoin()
         {
-            coins++;
+            Coins++;
         }
         public void ReduceHp()
         {
-            hp--;
+            HP--;
         }
 
     }

@@ -8,10 +8,10 @@ player = new Player();
 while (running)
 {
     Console.SetCursorPosition(0, 0);
-    Console.WriteLine($"Coins collected: {player.coins}");
-    Console.WriteLine($"Hp left: {player.hp}  ");
-    Map.Reveal(player.row, player.col);
-    Map.AreaDrawer(player.row, player.col);
+    Console.WriteLine($"Coins collected: {player.Coins}");
+    Console.WriteLine($"Hp left: {player.HP}  ");
+    Map.Reveal(player.Row, player.Col);
+    Map.AreaDrawer(player.Row, player.Col);
     ConsoleKey key = Console.ReadKey(true).Key;
     switch (key)
     {
@@ -36,12 +36,12 @@ while (running)
             break;
 
     }
-    char interaction = Map.StepOn(player.row, player.col);
+    char interaction = Map.StepOn(player.Row, player.Col);
     bool won = interaction == 'd';
     if (interaction == 'm')
     {
         player.AddCoin();
-        if (Map.OpenDoor(player.coins))
+        if (Map.OpenDoor(player.Coins))
         {
             Console.WriteLine("The door is open!");
         }
@@ -51,7 +51,7 @@ while (running)
         player.ReduceHp();
     }
 
-    if (won || player.hp < 1)
+    if (won || player.HP < 1)
     {
         string message = won ? "You win!                 " : "You died!                  "; 
         Console.WriteLine(message);
