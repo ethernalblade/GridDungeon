@@ -59,6 +59,7 @@ GridDungeon/
     ├── Directions.cs
     └── maps/
         └── level1.txt
+        └── level2.txt
 ```
 
 | File | Responsibility |
@@ -82,13 +83,11 @@ Maybe later:
 
 - [ ] v5: chests, inventory and items (item data loaded from files)
 - [ ] v6: enemies and turn-based combat
-- [ ] v7: several levels (one map file each)
 
 ## Known limitations
 
 Things I plan to clean up as I learn more C#:
 
-- `Map` is static, so only one map can be loaded at a time.
 - There is no error handling yet: if the map file is missing or broken, the game crashes at startup.
 
 ## About
