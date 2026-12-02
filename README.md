@@ -120,7 +120,7 @@ Planned ideas, the order may change:
 - [x] v3: hidden traps, fog of war, bigger map
 - [x] v4: load maps from text files
 - [x] v5: cleanup: `Player` properties, `Tile` enum, map validation, start position from the map file
-- [ ] v6: split the game loop into methods, fix `Esc` handling, a few unit tests
+- [z] v6: split the game loop into methods, fix `Esc` handling, a few unit tests
 
 
 Maybe later:
@@ -134,7 +134,6 @@ Maybe later:
 Things I plan to clean up as I learn more C#:
 
 - `Map` does several jobs at once: it reads and checks the file, keeps the state and draws itself. It could be split into a loader, the map itself and a renderer.
-- The game loop is written directly in `Program.cs`. After `Esc` the rest of the turn still runs before the loop ends. I plan to move the loop into methods and fix this.
 - The game always loads `level1.txt`. `level2.txt` exists and loads correctly, but there is no level selection or level switching yet.
 - `StepOn` returns a `Tile`, and for a trap it returns `TriggeredTrap`, which means "a trap was just triggered". A separate result type would be clearer.
 - Trap damage (1 HP), starting HP (10) and the vision radius (2) are fixed values in the code, not settings.
