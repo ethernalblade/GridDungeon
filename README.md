@@ -120,6 +120,8 @@ Planned ideas, the order may change:
 - [x] v3: hidden traps, fog of war, bigger map
 - [x] v4: load maps from text files
 - [x] v5: cleanup: `Player` properties, `Tile` enum, map validation, start position from the map file
+- [ ] v6: split the game loop into methods, fix `Esc` handling, a few unit tests
+
 
 Maybe later:
 
