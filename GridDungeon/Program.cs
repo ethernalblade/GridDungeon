@@ -4,53 +4,55 @@ Player player;
 bool running = true;
 Console.CursorVisible = false;
 string mapPath = Path.Combine(AppContext.BaseDirectory, "maps", "level1.txt");
-Map first = new Map(mapPath);
-int startRow = 20;
-int startCol = 0;
+Map? currentMap = LoadMap(mapPath);
+if (currentMap == null)
+{
+    return;                                
+}
 
-player = new Player(startRow, startCol);
+player = new Player(currentMap.StartRow, currentMap.StartCol);
 while (running)
 {
     Console.SetCursorPosition(0, 0);
     Console.WriteLine($"Coins collected: {player.Coins}");
     Console.WriteLine($"Hp left: {player.HP}  ");
-    first.Reveal(player.Row, player.Col);
-    first.AreaDrawer(player.Row, player.Col);
+    currentMap.Reveal(player.Row, player.Col);
+    currentMap.AreaDrawer(player.Row, player.Col);
     ConsoleKey key = Console.ReadKey(true).Key;
     switch (key)
     {
         case ConsoleKey.W:
         case ConsoleKey.UpArrow:
-            player.Move(Direction.Up, first);
+            player.Move(Direction.Up, currentMap);
             break;
         case ConsoleKey.S:
         case ConsoleKey.DownArrow:
-            player.Move(Direction.Down, first);
+            player.Move(Direction.Down, currentMap);
             break;
         case ConsoleKey.A:
         case ConsoleKey.LeftArrow:
-            player.Move(Direction.Left, first);
+            player.Move(Direction.Left, currentMap);
             break;
         case ConsoleKey.D:
         case ConsoleKey.RightArrow:
-            player.Move(Direction.Right, first);
+            player.Move(Direction.Right, currentMap);
             break;
         case ConsoleKey.Escape:
             running = false;
             break;
 
     }
-    char interaction = first.StepOn(player.Row, player.Col);
-    bool won = interaction == 'd';
-    if (interaction == 'm')
+    Tile interaction = currentMap.StepOn(player.Row, player.Col);
+    bool won = interaction == Tile.Door;
+    if (interaction == Tile.Coin)
     {
         player.AddCoin();
-        if (first.OpenDoor(player.Coins))
+        if (currentMap.OpenDoor(player.Coins))
         {
             Console.WriteLine("The door is open!");
         }
     }
-    else if(interaction == 't')
+    else if(interaction == Tile.TriggeredTrap)
     {
         player.TakeDamage(1);
     }
@@ -62,11 +64,15 @@ while (running)
         Console.CursorVisible = true;
         running = AskPlayAgain();
         Console.CursorVisible = false;
-        first = new Map(mapPath);
-        player = new Player(startRow, startCol);
         if (running)
         {
-            Console.Clear();    
+            Console.Clear();
+            currentMap = LoadMap(mapPath);
+            if (currentMap == null)
+            {
+                return;
+            }
+            player = new Player(currentMap.StartRow, currentMap.StartCol);
         }
     }
 
@@ -97,4 +103,35 @@ static bool AskPlayAgain()
 
     } while (playAgain == false);
     return playAgain;
+}
+
+static Map? LoadMap(string mapPath)
+{
+    try
+    {
+        return new Map(mapPath);
+    }
+    catch (FileNotFoundException ex)
+    {
+        Console.WriteLine($"File not found: {ex.Message}");
+        Console.WriteLine("Press any key to exit...");
+        Console.ReadKey();
+        return null;
+    }
+    catch (InvalidDataException ex)
+    {
+
+        Console.WriteLine($"Invalid data: {ex.Message}");
+        Console.WriteLine("Press any key to exit...");
+        Console.ReadKey();
+        return null;
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"An unexpected error occurred: {ex.Message}");
+        Console.WriteLine("Press any key to exit...");
+        Console.ReadKey();
+        return null;
+    }
+
 }

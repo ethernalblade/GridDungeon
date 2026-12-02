@@ -3,32 +3,68 @@
     class Map
     {
         private string[] map;
-        private char[,] area;
+        private Tile[,] area;
         private bool[,] visibleArea;
-        private int coinsCount;
-        public int CoinsCount => coinsCount;
-        private bool doorIsOpen;
-        private int visionRadius;
+        public int StartRow { get; private set; }
+        public int StartCol { get; private set; }
+        private int coinsCount = 0;
+        private bool doorIsOpen = false;
+        private const int visionRadius = 2;
         public Map(string path)
         {
+            if(!File.Exists(path))
+            {
+                throw new FileNotFoundException($"Map file not found: {path}");
+            }
             map = File.ReadAllLines(path);
-            area = new char[map.Length, map[0].Length];
+            if(map.Length == 0 || map[0].Length == 0)
+            {
+                throw new InvalidDataException("Map file is empty or invalid.");
+            }
+            area = new Tile[map.Length, map[0].Length];
             visibleArea = new bool[map.Length, map[0].Length];
-            coinsCount = 0;
-            doorIsOpen = false;
-            visionRadius = 2;
+            int expectedLength = map[0].Length;
+            bool isThereDoor = false;
+            int playerCount = 0;
             for (int i = 0; i < map.Length; i++)
             {
+                if (map[i].Length != expectedLength)
+                {
+                        throw new InvalidDataException($"Inconsistent line lengths in map file. {expectedLength} expected, but got {map[i].Length} at line {i+1}");
+                }
                 for (int j = 0; j < map[i].Length; j++)
                 {
-                    area[i, j] = map[i][j];
-                    if (area[i, j] == 'M')
+                    area[i, j] = ParseTile(map[i][j], i + 1, j + 1);
+                    if(area[i, j] == Tile.Start)
+                    {
+                        StartRow = i;
+                        StartCol = j;
+                        playerCount++;
+                    }
+                    if (area[i, j] == Tile.Coin)
                     {
                         coinsCount++;
+                    }
+                    if (area[i, j] == Tile.Door)
+                    {
+                        isThereDoor = true;
                     }
                     visibleArea[i, j] = false;
                 }
             }
+            if(coinsCount == 0)
+            {
+                throw new InvalidDataException("Map must contain at least one coin (M).");
+            }
+            if(!isThereDoor)
+            {
+                throw new InvalidDataException("Map must contain at least one door (D).");
+            }
+            if(playerCount != 1)
+            {
+                throw new InvalidDataException("Map must contain exactly one player start position (S).");
+            }
+
         }
  
         public void AreaDrawer(int row, int col)
@@ -39,7 +75,7 @@
                 {
                     if (i == row && j == col)
                     {
-                        Console.Write("@");
+                        Console.Write('@');
                         Console.Write(' ');
                     }
                     else
@@ -51,21 +87,8 @@
                         }
                         else
                         {
-                            if (area[i, j] == 'T')
-                            {
-                                Console.Write('.');
-                                Console.Write(' ');
-                            }
-                            else if (area[i, j] == 'D' && doorIsOpen)
-                            {
-                                Console.Write('O');
-                                Console.Write(' ');
-                            }
-                            else
-                            {
-                                Console.Write(area[i, j]);
-                                Console.Write(' ');
-                            }
+                            Console.Write(TileToChar(area[i, j]));
+                            Console.Write(' ');
                         }
 
                     }
@@ -106,24 +129,24 @@
 
             return result;
         }
-        public char StepOn(int row, int col)
+        public Tile StepOn(int row, int col)
         {
-            char result = ' ';
-            if (area[row, col] == 'M')
+            Tile result = Tile.Empty;
+            if (area[row, col] == Tile.Coin)
             {
-                area[row, col] = '.';
-                result = 'm';
+                area[row, col] = Tile.Empty;
+                result = Tile.Coin;
             }
-            else if (area[row, col] == 'T')
+            else if (area[row, col] == Tile.Trap)
             {
-                area[row, col] = '*';
-                result = 't';
+                area[row, col] = Tile.TriggeredTrap;
+                result = Tile.TriggeredTrap;
             }
-            else if (area[row, col] == 'D')
+            else if (area[row, col] == Tile.Door)
             {
                 if (doorIsOpen)
                 {
-                    result = 'd';
+                    result = Tile.Door;
                 }
             }
             return result;
@@ -144,7 +167,7 @@
         }
         bool IsWalkable(int row, int col)
         {
-            return area[row, col] != '#' && (area[row, col] != 'D' || doorIsOpen);
+            return area[row, col] != Tile.Wall && (area[row, col] != Tile.Door || doorIsOpen);
         }
         public bool OpenDoor(int coins)
         {
@@ -154,6 +177,32 @@
                 return true;
             }
             return false;
+        }
+        private static Tile ParseTile(char c, int line, int column)
+        {
+            switch (c)
+            {
+                case '.': return Tile.Empty;
+                case '#': return Tile.Wall;
+                case 'M': return Tile.Coin;
+                case 'T': return Tile.Trap;
+                case 'D': return Tile.Door;
+                case 'S': return Tile.Start;
+                default:
+                    throw new InvalidDataException(
+                        $"Unknown character '{c}' at line {line}, column {column}");
+            }
+        }
+        private char TileToChar(Tile tile)
+        {
+            switch (tile)
+            {
+                case Tile.Wall: return '#';
+                case Tile.Coin: return 'M';
+                case Tile.TriggeredTrap: return '*';
+                case Tile.Door: return doorIsOpen ? 'O' : 'D';
+                default: return '.';   
+            }
         }
 
     }
