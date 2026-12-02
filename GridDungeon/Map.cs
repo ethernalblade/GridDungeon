@@ -2,7 +2,6 @@
 {
     class Map
     {
-        private string[] map;
         private Tile[,] area;
         private bool[,] visibleArea;
         public int StartRow { get; private set; }
@@ -16,7 +15,7 @@
             {
                 throw new FileNotFoundException($"Map file not found: {path}");
             }
-            map = File.ReadAllLines(path);
+            string[] map = File.ReadAllLines(path);
             if(map.Length == 0 || map[0].Length == 0)
             {
                 throw new InvalidDataException("Map file is empty or invalid.");
@@ -66,7 +65,7 @@
             }
 
         }
- 
+
         public void AreaDrawer(int row, int col)
         {
             for (int i = 0; i < area.GetLength(0); i++)
@@ -75,23 +74,21 @@
                 {
                     if (i == row && j == col)
                     {
+                        Console.ForegroundColor = ConsoleColor.Cyan;
                         Console.Write('@');
-                        Console.Write(' ');
+                    }
+                    else if (!visibleArea[i, j])
+                    {
+                        Console.ForegroundColor = ConsoleColor.DarkBlue;
+                        Console.Write('?');
                     }
                     else
                     {
-                        if (!visibleArea[i, j])
-                        {
-                            Console.Write('?');
-                            Console.Write(' ');
-                        }
-                        else
-                        {
-                            Console.Write(TileToChar(area[i, j]));
-                            Console.Write(' ');
-                        }
-
+                        Console.ForegroundColor = TileToColor(area[i, j]);
+                        Console.Write(TileToChar(area[i, j]));
                     }
+                    Console.ResetColor();
+                    Console.Write(' ');
                 }
                 Console.WriteLine();
             }
@@ -108,7 +105,7 @@
                     }
                     break;
                 case Direction.Down:
-                    if (row < map.Length - 1 && IsWalkable(row + 1, col))
+                    if (row < area.GetLength(0) - 1 && IsWalkable(row + 1, col))
                     {
                         result = true;
                     }
@@ -120,7 +117,7 @@
                     }
                     break;
                 case Direction.Right:
-                    if (col < map[0].Length - 1 && IsWalkable(row, col + 1))
+                    if (col < area.GetLength(1) - 1 && IsWalkable(row, col + 1))
                     {
                         result = true;
                     }
@@ -202,6 +199,18 @@
                 case Tile.TriggeredTrap: return '*';
                 case Tile.Door: return doorIsOpen ? 'O' : 'D';
                 default: return '.';   
+            }
+
+        }
+        private ConsoleColor TileToColor(Tile tile)
+        {
+            switch (tile)
+            {
+                case Tile.Wall: return ConsoleColor.Gray;
+                case Tile.Coin: return ConsoleColor.Yellow;
+                case Tile.TriggeredTrap: return ConsoleColor.Red;
+                case Tile.Door: return doorIsOpen ? ConsoleColor.Green : ConsoleColor.DarkYellow;
+                default: return ConsoleColor.DarkGray;   
             }
         }
 

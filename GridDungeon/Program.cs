@@ -113,7 +113,7 @@ static Map? LoadMap(string mapPath)
     }
     catch (FileNotFoundException ex)
     {
-        Console.WriteLine($"File not found: {ex.Message}");
+        Console.WriteLine(ex.Message);
         Console.WriteLine("Press any key to exit...");
         Console.ReadKey();
         return null;
