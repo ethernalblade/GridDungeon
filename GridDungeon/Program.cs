@@ -38,8 +38,8 @@ while (running)
             player.Move(Direction.Right, currentMap);
             break;
         case ConsoleKey.Escape:
-            running = false;
-            break;
+            Console.CursorVisible = true;
+            return;
 
     }
     Tile interaction = currentMap.StepOn(player.Row, player.Col);
