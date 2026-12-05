@@ -25,6 +25,15 @@ namespace GridDungeon.Tests
             var ex = Assert.Throws<InvalidDataException>(() => LoadMapFromText(mapText));
             Assert.Contains(expectedMessagePart, ex.Message);
         }
+        [Fact]
+        public void Map_FileNotFound_ThrowsFileNotFoundException()
+        {
+            string mapPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid()+".txt");
+            var ex = Assert.Throws<FileNotFoundException>(() => new Map(mapPath));
+            Assert.Contains("not found", ex.Message);
+        }
+
+
         private static Map LoadMapFromText(string mapText)
         {
             string path = Path.GetTempFileName();
