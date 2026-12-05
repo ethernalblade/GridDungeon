@@ -1,12 +1,11 @@
 ﻿using GridDungeon;
 bool running = true;
 Console.CursorVisible = false;
-string mapPath = Path.Combine(AppContext.BaseDirectory, "maps", "level1.txt");
-
+int level = 1;
 while (running)
 {
     Console.Clear();
-    Map? currentMap = LoadMap(mapPath);
+    Map? currentMap = LoadMap(GetMapPath(level));
     if (currentMap == null)
     {
         Console.CursorVisible = true;
@@ -23,16 +22,29 @@ while (running)
             return;
         }
         won = ApplyStep(currentMap, player);
-        if (won || !player.IsAlive)
-        {
-            running = ShowResult(won);
-        }
     } while (!won && player.IsAlive);
 
+    if (won && File.Exists(GetMapPath(level + 1)))
+    {
+        level++;                       
+    }
+    else
+    {
+        running = ShowResult(won);     
+        if (running && won)
+        {
+            level = 1;                 
+        }
+    }
 }
 
 
 
+
+static string GetMapPath(int level)
+{
+    return Path.Combine(AppContext.BaseDirectory, "maps", $"level{level}.txt");
+}
 
 static bool AskPlayAgain()
 {
