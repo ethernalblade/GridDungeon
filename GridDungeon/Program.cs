@@ -1,6 +1,4 @@
 ﻿using GridDungeon;
-
-Player player;
 bool running = true;
 Console.CursorVisible = false;
 string mapPath = Path.Combine(AppContext.BaseDirectory, "maps", "level1.txt");
@@ -14,7 +12,7 @@ while (running)
         Console.CursorVisible = true;
         return;
     }
-    player = new Player(currentMap.StartRow, currentMap.StartCol);
+    Player player = new Player(currentMap.StartRow, currentMap.StartCol);
     bool won;
     do
     {
@@ -129,9 +127,9 @@ static bool HandleInput(Player player, Map currentMap)
 }
 static bool ApplyStep(Map currentMap, Player player)
 {
-    Tile interaction = currentMap.StepOn(player.Row, player.Col);
-    bool won = interaction == Tile.Door;
-    if (interaction == Tile.Coin)
+    StepResult interaction = currentMap.StepOn(player.Row, player.Col);
+    bool won = interaction == StepResult.ExitReached;
+    if (interaction == StepResult.CoinCollected)
     {
         player.AddCoin();
         if (currentMap.OpenDoor(player.Coins))
@@ -139,7 +137,7 @@ static bool ApplyStep(Map currentMap, Player player)
             Console.WriteLine("The door is open!");
         }
     }
-    else if (interaction == Tile.TriggeredTrap)
+    else if (interaction == StepResult.TrapTriggered)
     {
         player.TakeDamage(1);
     }

@@ -16,32 +16,23 @@
 
         public void Move(Direction direction, Map map)
         {
-            switch (direction)
+            if (map.MovementValidation(Row, Col, direction))
             {
-                case Direction.Up:
-                    if (map.MovementValidation(Row, Col, direction))
-                    {
+                switch (direction)
+                {
+                    case Direction.Up:
                         Row--;
-                    }
-                    break;
-                case Direction.Down:
-                    if (map.MovementValidation(Row, Col, direction))
-                    {
+                        break;
+                    case Direction.Down:
                         Row++;
-                    }
-                    break;
-                case Direction.Left:
-                    if (map.MovementValidation(Row, Col, direction))
-                    {
-                        Col -= 1;
-                    }
-                    break;
-                case Direction.Right:
-                    if (map.MovementValidation(Row, Col, direction))
-                    {
-                        Col += 1;
-                    }
-                    break;
+                        break;
+                    case Direction.Left:
+                        Col--;
+                        break;
+                    case Direction.Right:
+                        Col++;
+                        break;
+                }
             }
 
         }
@@ -52,7 +43,7 @@
         public void TakeDamage(int damage)
         {
 
-            if(damage < 0)
+            if (damage < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(damage), $"{nameof(damage)} cannot be negative");
             }

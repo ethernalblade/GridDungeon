@@ -126,24 +126,24 @@
 
             return result;
         }
-        public Tile StepOn(int row, int col)
+        public StepResult StepOn(int row, int col)
         {
-            Tile result = Tile.Empty;
+            StepResult result = StepResult.None;
             if (area[row, col] == Tile.Coin)
             {
                 area[row, col] = Tile.Empty;
-                result = Tile.Coin;
+                result = StepResult.CoinCollected;
             }
             else if (area[row, col] == Tile.Trap)
             {
                 area[row, col] = Tile.TriggeredTrap;
-                result = Tile.TriggeredTrap;
+                result = StepResult.TrapTriggered;
             }
             else if (area[row, col] == Tile.Door)
             {
                 if (doorIsOpen)
                 {
-                    result = Tile.Door;
+                    result = StepResult.ExitReached;
                 }
             }
             return result;
