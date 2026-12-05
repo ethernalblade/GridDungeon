@@ -65,6 +65,7 @@ namespace GridDungeon.Tests
             Assert.Equal(map.StartCol, player.Col);
 
             bool doorOpened = map.OpenDoor(1);
+
             Assert.True(doorOpened);
 
             player.Move(Direction.Right, map);
@@ -72,6 +73,19 @@ namespace GridDungeon.Tests
             Assert.Equal(0, player.Row);
             Assert.Equal(2, player.Col);
 
+        }
+        [Fact]
+        public void Map_OpenDoor_StaysClosedWhenCoinsMissing()
+        {
+            Map map = LoadMapFromText("MSD\nM#.\n...");
+            Player player = new Player(map.StartRow, map.StartCol);
+
+            bool doorOpened = map.OpenDoor(1);
+            player.Move(Direction.Right, map);
+
+            Assert.False(doorOpened);
+            Assert.Equal(map.StartRow, player.Row);
+            Assert.Equal(map.StartCol, player.Col);
         }
 
         private static Map LoadMapFromText(string mapText)
