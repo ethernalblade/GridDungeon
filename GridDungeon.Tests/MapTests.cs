@@ -1,5 +1,4 @@
-﻿using System.Numerics;
-using Xunit;
+﻿using Xunit;
 
 namespace GridDungeon.Tests
 {
@@ -14,16 +13,17 @@ namespace GridDungeon.Tests
             Assert.Equal(0, map.StartCol);
         }
         [Theory]
-        [InlineData("XM.\n.#D\nS..")]
-        [InlineData(".M.\n.#D\n...")]
-        [InlineData(".M.\n.#D\nSS.")]
-        [InlineData("...\n.#D\nS..")]
-        [InlineData(".M.\n.#.\nS..")]
-        [InlineData(".M..\n.#D\nS..")]
-        [InlineData("")]
-        public void Map_InvalidMap_ThrowsInvalidDataException(string mapText)
+        [InlineData("XM.\n.#D\nS..", "Unknown character")]
+        [InlineData(".M.\n.#D\n...", "start position")]
+        [InlineData(".M.\n.#D\nSS.", "start position")]
+        [InlineData("...\n.#D\nS..", "coin")]
+        [InlineData(".M.\n.#.\nS..", "door")]
+        [InlineData(".M..\n.#D\nS..", "Inconsistent")]
+        [InlineData("", "empty")]
+        public void Map_InvalidMap_ThrowsInvalidDataException(string mapText, string expectedMessagePart)
         {
-            Assert.Throws<InvalidDataException>(() => LoadMapFromText(mapText));
+            var ex = Assert.Throws<InvalidDataException>(() => LoadMapFromText(mapText));
+            Assert.Contains(expectedMessagePart, ex.Message);
         }
         private static Map LoadMapFromText(string mapText)
         {
