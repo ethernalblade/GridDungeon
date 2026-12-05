@@ -33,7 +33,7 @@ namespace GridDungeon.Tests
             Assert.Contains("not found", ex.Message);
         }
         [Fact]
-        public void Map_StepOn_CollectCoinOnlyOnce()
+        public void Map_StepOnCoin_CollectCoinOnlyOnce()
         {
             Map map = LoadMapFromText("SMD\n.#.\n...");
 
@@ -43,7 +43,17 @@ namespace GridDungeon.Tests
             Assert.Equal(StepResult.CoinCollected, first);
             Assert.Equal(StepResult.None, second);
         }
+        [Fact]
+        public void Map_StepOnTrap_TriggerTrapOnlyOnce()
+        {
+            Map map = LoadMapFromText("STD\n.#.\n.M.");
 
+            StepResult first = map.StepOn(0, 1);
+            StepResult second = map.StepOn(0, 1);
+
+            Assert.Equal(StepResult.TrapTriggered, first);
+            Assert.Equal(StepResult.None, second);
+        }
 
         private static Map LoadMapFromText(string mapText)
         {
