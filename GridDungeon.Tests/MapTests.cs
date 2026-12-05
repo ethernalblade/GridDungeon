@@ -54,6 +54,25 @@ namespace GridDungeon.Tests
             Assert.Equal(StepResult.TrapTriggered, first);
             Assert.Equal(StepResult.None, second);
         }
+        [Fact]
+        public void Map_Door_BlocksUntilOpened()
+        {
+            Map map = LoadMapFromText("MSD\n.#.\n...");
+            Player player = new Player(map.StartRow, map.StartCol);
+            player.Move(Direction.Right, map);
+
+            Assert.Equal(map.StartRow, player.Row);
+            Assert.Equal(map.StartCol, player.Col);
+
+            bool doorOpened = map.OpenDoor(1);
+            Assert.True(doorOpened);
+
+            player.Move(Direction.Right, map);
+
+            Assert.Equal(0, player.Row);
+            Assert.Equal(2, player.Col);
+
+        }
 
         private static Map LoadMapFromText(string mapText)
         {
