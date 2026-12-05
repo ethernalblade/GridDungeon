@@ -32,6 +32,17 @@ namespace GridDungeon.Tests
             var ex = Assert.Throws<FileNotFoundException>(() => new Map(mapPath));
             Assert.Contains("not found", ex.Message);
         }
+        [Fact]
+        public void Map_StepOn_CollectCoinOnlyOnce()
+        {
+            Map map = LoadMapFromText("SMD\n.#.\n...");
+
+            StepResult first = map.StepOn(0, 1);
+            StepResult second = map.StepOn(0, 1);
+
+            Assert.Equal(StepResult.CoinCollected, first);
+            Assert.Equal(StepResult.None, second);
+        }
 
 
         private static Map LoadMapFromText(string mapText)
