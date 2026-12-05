@@ -14,5 +14,15 @@ namespace GridDungeon.Tests
             Assert.Equal(0, player.HP);
             Assert.False(player.IsAlive);
         }
+
+        [Fact]
+        public void TakeDamage_NegativeAmount_ThrowsArgumentOutOfRangeException()
+        {
+            Player player = new Player(0, 0);
+            int hpBeforeDamage = player.HP;
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.TakeDamage(-10));
+            Assert.Equal(hpBeforeDamage, player.HP);
+        }
     }
 }
