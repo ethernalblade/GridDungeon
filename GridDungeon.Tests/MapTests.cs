@@ -87,6 +87,21 @@ namespace GridDungeon.Tests
             Assert.Equal(map.StartRow, player.Row);
             Assert.Equal(map.StartCol, player.Col);
         }
+        [Theory]
+        [InlineData(Direction.Up)]
+        [InlineData(Direction.Down)]
+        [InlineData(Direction.Left)]
+        [InlineData(Direction.Right)]
+        public void Map_MoveToWallOrEdge_PlayerStaysInPlace(Direction direction)
+        {
+            Map map = LoadMapFromText("S#D\n#M.\n...");
+            Player player = new Player(map.StartRow, map.StartCol);
+
+            player.Move(direction, map);
+
+            Assert.Equal(map.StartRow, player.Row);
+            Assert.Equal(map.StartCol, player.Col);
+        }
 
         private static Map LoadMapFromText(string mapText)
         {
